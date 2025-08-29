@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="header">
+    <h1>HubSpot Contacts</h1>
+    <%= link_to "New Contact", new_hubspot_contact_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if flash[:error] %>
+    <div class="alert alert-danger">
+      <%= flash[:error] %>
+    </div>
+  <% end %>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Email</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Phone</th>
+      <th>Company</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @contacts.each do |contact| %>
+      <tr>
+        <td><%= contact.properties["email"] %></td>
+        <td><%= contact.properties["firstname"] %></td>
+        <td><%= contact.properties["lastname"] %></td>
+        <td><%= contact.properties["phone"] %></td>
+        <td><%= contact.properties["company"] %></td>
+        <td>
+          <%= link_to "View", hubspot_contact_path(contact.id), class: "btn btn-sm" %>
+          <%= link_to "Delete", hubspot_contact_path(contact.id),
+                      method: :delete,
+                      confirm: "Are you sure?",
+                      class: "btn btn-sm btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

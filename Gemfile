@@ -37,8 +37,20 @@ gem "kamal", require: false
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
 
+# Ruby wrapper for the OAuth 2.0 protocol
+# gem 'oauth2', '~> 2.0', '>= 2.0.12'
+# # OmniAuth strategy for Hubspot
+# gem 'omniauth-hubspot-full', '~> 0.1.3'
+# HubSpot Ruby API client
+gem 'hubspot-api-client', '~> 20.0'
+# # CSRF token verifier for hubspot omniauth
+# gem 'omniauth-rails_csrf_protection', '~> 1.0', '>= 1.0.2'
+
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
+
+# autoload dotenv in rails
+gem "dotenv-rails", groups: [:development, :test]
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
