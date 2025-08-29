@@ -11,4 +11,14 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  root "pages#index"
+
+  # Uncomment the following if you are using omniauth flow for hubspot
+  # get '/auth/:provider/callback', to: 'auth#hubspot_callback'
+  # get '/auth/failure', to: 'auth#failure'
+  # delete '/logout', to: 'auth#destroy'
+
+  namespace :hubspot do
+    resources :contacts, only: [:index, :new, :create]
+  end
 end

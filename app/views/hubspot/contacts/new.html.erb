@@ -1,0 +1,22 @@
+<h1>Create Contact</h1>
+
+<%= form_with scope: :contact, url: hubspot_contacts_path, local: true do |form| %>
+  <div>
+    <%= form.label :email %>
+    <%= form.text_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :firstname %>
+    <%= form.text_field :firstname %>
+  </div>
+
+  <div>
+    <%= form.label :lastname %>
+    <%= form.text_field :lastname %>
+  </div>
+
+  <%= form.submit "Create Contact" %>
+<% end %>
+
+<%= link_to "Back to Contacts", hubspot_contacts_path %>
