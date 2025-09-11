@@ -42,7 +42,7 @@ gem "thruster", require: false
 # # OmniAuth strategy for Hubspot
 # gem 'omniauth-hubspot-full', '~> 0.1.3'
 # HubSpot Ruby API client
-gem 'hubspot-api-client', '~> 20.0'
+gem "hubspot-api-client", "~> 20.0"
 # # CSRF token verifier for hubspot omniauth
 # gem 'omniauth-rails_csrf_protection', '~> 1.0', '>= 1.0.2'
 
@@ -50,7 +50,7 @@ gem 'hubspot-api-client', '~> 20.0'
 # gem "image_processing", "~> 1.2"
 
 # autoload dotenv in rails
-gem "dotenv-rails", groups: [:development, :test]
+gem "dotenv-rails", groups: [ :development, :test ]
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

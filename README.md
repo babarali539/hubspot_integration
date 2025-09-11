@@ -19,9 +19,21 @@ Install dependencies
 ```bash
   bundle install
 ```
-Set up your HubSpot API credentials:
-Create a new file named .env in the root directory
-Add your HubSpot access token
+###### Set up your HubSpot API credentials
+    # Instructions for getting HUBSPOT_ACCESS_TOKEN:
+    #
+    # Option 1: Private App Token (Recommended for development)
+    # 1. Go to HubSpot Settings > Integrations > Private Apps
+    # 2. Create a new private app
+    # 3. Give it necessary scopes: crm.objects.custom.read, crm.objects.custom.write, crm.schemas.custom.read, crm.schemas.custom.write
+    # 4. Copy the access token
+    #
+    # Option 2: OAuth App Token
+    # 1. Use the token from your OAuth flow (session[:hubspot_token])
+    # 2. Make sure your OAuth app has the necessary scopes
+    #
+* Create a new file named .env in the root directory
+* Add your HubSpot access token
 ```bash
   HUBSPOT_ACCESS_TOKEN=your_access_token
 ```
