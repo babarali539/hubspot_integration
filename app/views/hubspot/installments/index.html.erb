@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="header">
+    <h1>HubSpot Installments</h1>
+    <%= link_to "New Installment", new_hubspot_installment_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if flash[:error] %>
+    <div class="alert alert-danger">
+      <%= flash[:error] %>
+    </div>
+  <% end %>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Plan Type</th>
+      <th>Status</th>
+      <th>Amount Financed</th>
+      <th>Monthly Payment</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @installments.each do |installment| %>
+      <tr>
+        <td><%= installment['properties']['plan_type'] %></td>
+        <td><%= installment['properties']['status'] %></td>
+        <td><%= installment['properties']['amount_financed'] %></td>
+        <td><%= installment['properties']['monthly_payment'] %></td>
+        <td>
+          <%= link_to "View", "#", class: "btn btn-sm" %>
+          <%= link_to "Delete", "#",
+                      method: :delete,
+                      confirm: "Are you sure?",
+                      class: "btn btn-sm btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

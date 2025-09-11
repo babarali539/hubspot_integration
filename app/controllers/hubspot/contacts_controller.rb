@@ -1,8 +1,8 @@
-require 'ostruct'
+require "ostruct"
 
 class Hubspot::ContactsController < ApplicationController
   # before_action :authenticate_hubspot
-  HUBSPOT_ACCESS_TOKEN = ENV['HUBSPOT_ACCESS_TOKEN'] || 'pat-na2-0466cf31-34b3-4cd2-a853-aaa47b3e2204'
+  HUBSPOT_ACCESS_TOKEN = ENV["HUBSPOT_ACCESS_TOKEN"]
 
   def index
     begin

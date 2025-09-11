@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   # delete '/logout', to: 'auth#destroy'
 
   namespace :hubspot do
-    resources :contacts, only: [:index, :new, :create]
+    resources :contacts, only: [ :index, :new, :create ]
+    resources :installments, only: [ :index, :new, :create ]
   end
 end

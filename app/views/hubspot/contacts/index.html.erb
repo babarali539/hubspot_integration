@@ -36,8 +36,8 @@
         <td><%= contact.properties["phone"] %></td>
         <td><%= contact.properties["company"] %></td>
         <td>
-          <%= link_to "View", hubspot_contact_path(contact.id), class: "btn btn-sm" %>
-          <%= link_to "Delete", hubspot_contact_path(contact.id),
+          <%= link_to "View", "#", class: "btn btn-sm" %>
+          <%= link_to "Delete", "#",
                       method: :delete,
                       confirm: "Are you sure?",
                       class: "btn btn-sm btn-danger" %>
